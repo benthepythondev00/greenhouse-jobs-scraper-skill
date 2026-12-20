@@ -1,0 +1,56 @@
+[
+  {
+    "job_id": "8144196",
+    "job_title": "AI Engineer",
+    "company_name": "Stripe",
+    "company_token": "stripe",
+    "job_description": "",
+    "location": "Chicago",
+    "remote_flag": false,
+    "employment_type": null,
+    "employmentTypeSource": null,
+    "departments": [
+      "1155 SA Transformation"
+    ],
+    "posted_date": "2026-12-15T17:31:45-05:00",
+    "job_url": "https://stripe.com/jobs/search?gh_jid=8144196",
+    "source": "Greenhouse",
+    "scraped_at": "2026-12-20T00:09:52.661432"
+  },
+  {
+    "job_id": "8239006",
+    "job_title": "Android BSP Engineer",
+    "company_name": "Stripe",
+    "company_token": "stripe",
+    "job_description": "",
+    "location": "Taipei, Taiwan",
+    "remote_flag": false,
+    "employment_type": null,
+    "employmentTypeSource": null,
+    "departments": [
+      "8512 Terminal - Eng"
+    ],
+    "posted_date": "2026-12-15T17:30:24-05:00",
+    "job_url": "https://stripe.com/jobs/search?gh_jid=8239006",
+    "source": "Greenhouse",
+    "scraped_at": "2026-12-20T00:09:52.721071"
+  },
+  {
+    "job_id": "8311069",
+    "job_title": "Android Engineer, Identity ",
+    "company_name": "Stripe",
+    "company_token": "stripe",
+    "job_description": "",
+    "location": "Seattle, WA; San Francisco, CA; New York City, NY",
+    "remote_flag": false,
+    "employment_type": null,
+    "employmentTypeSource": null,
+    "departments": [
+      "8215 Identity - Eng"
+    ],
+    "posted_date": "2026-12-15T17:31:49-05:00",
+    "job_url": "https://stripe.com/jobs/search?gh_jid=8311069",
+    "source": "Greenhouse",
+    "scraped_at": "2026-12-20T00:09:52.744973"
+  }
+]

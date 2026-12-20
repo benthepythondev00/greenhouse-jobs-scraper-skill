@@ -1,0 +1,34 @@
+{
+  "actor": "benthepythondev/greenhouse-jobs-scraper",
+  "actor_id": "HN8pSRqEKoUIcWVcS",
+  "name": "greenhouse-jobs-scraper",
+  "title": "💼 Greenhouse Jobs Scraper - Tech Hiring Data",
+  "description": "Returns open jobs from any company that hires through Greenhouse: job title, company, department, location, remote flag, employment type, posted date, full description and apply link. Works for Stripe, Airbnb, Coinbase and thousands more. Filter by keyword, location and remote-only roles.",
+  "categories": [
+    "JOBS",
+    "DEVELOPER_TOOLS",
+    "AUTOMATION"
+  ],
+  "store_url": "https://apify.com/benthepythondev/greenhouse-jobs-scraper",
+  "markdown_url": "https://apify.com/benthepythondev/greenhouse-jobs-scraper.md",
+  "mcp_url": "https://mcp.apify.com/?tools=benthepythondev/greenhouse-jobs-scraper",
+  "pricing_model": "PAY_PER_EVENT",
+  "pricing_effective_since": "2026-11-09T20:33:25.000Z",
+  "pricing_events": [
+    {
+      "event": "apify-actor-start",
+      "price_usd": 5e-05,
+      "title": "Actor Start"
+    },
+    {
+      "event": "apify-default-dataset-item",
+      "price_usd": 0.0019,
+      "title": "result"
+    }
+  ],
+  "stats": {
+    "total_runs": 1389,
+    "total_users": 159
+  },
+  "generated_from": "https://api.apify.com/v2/acts/benthepythondev~greenhouse-jobs-scraper"
+}

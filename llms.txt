@@ -1,0 +1,38 @@
+# Greenhouse Jobs Scraper Agent Skill
+
+> Portable SKILL.md skill for pulling open jobs from any company's public Greenhouse board through the Greenhouse Jobs Scraper Apify Actor and returning structured rows with job ID, title, company, location, remote flag, employment type, departments, posted date, apply URL and optional description plus remote eligibility fields.
+
+## Install
+
+- Command: `npx skills add benthepythondev00/greenhouse-jobs-scraper-skill --skill greenhouse-jobs-scraper -y`
+- Skill file: https://raw.githubusercontent.com/benthepythondev00/greenhouse-jobs-scraper-skill/main/skills/greenhouse-jobs-scraper/SKILL.md
+- Live Actor: https://apify.com/benthepythondev/greenhouse-jobs-scraper
+- MCP endpoint: https://mcp.apify.com/?tools=benthepythondev/greenhouse-jobs-scraper
+
+## What it does
+
+- Inputs: `companies` (Greenhouse board tokens, up to 50, default `["stripe"]`), `keywords` (title substrings, up to 50), `location` (substring filter), `remoteOnly` (boolean), `maxResults` (1-5000, schema default 5), `includeDescription` (default false), `remoteScope` (`worldwide`, `unspecified`, `country`, `region`, `country:US`, `region:EMEA`)
+- Returns 14 base fields per job: `job_id`, `job_title`, `company_name`, `company_token`, `job_description`, `location`, `remote_flag`, `employment_type`, `employmentTypeSource`, `departments`, `posted_date`, `job_url`, `source`, `scraped_at`
+- Adds four fields with `includeDescription` or `remoteScope`: `remote_scope`, `is_hybrid`, `visa_sponsorship`, `timezone_requirement`
+- Live run verified 2026-12-20 on build 1.0.20: `{"companies":["stripe"],"keywords":["engineer"],"maxResults":3}` returned 3 rows in about 4 seconds
+- Live `includeDescription` and `remoteScope: "country:US"` run returned a 4,854-character description plus `remote_scope: "country:US"`, `is_hybrid: false`, `visa_sponsorship: "unspecified"`, `timezone_requirement: null`
+- A filtered run with zero matches saves one sentinel row: `{"status":"no_results","message":"The run finished and found no results for this input."}`
+- An unfiltered run with zero jobs falls back to unfiltered Stripe rows; check `company_token`
+- Omitting `companies` checks Stripe only, not the 40+ catalog named in the Actor README
+- `employment_type` is `null` when the board does not publish it; Stripe rows returned `null` on 2026-12-20
+- `posted_date` is the board's `updated_at` timestamp with its offset; `job_url` is the board's `absolute_url`, often the company career site
+- API endpoint: `https://boards-api.greenhouse.io/v1/boards/{token}/jobs?content=true`
+- Bundled CLI: `skills/greenhouse-jobs-scraper/scripts/query_greenhouse_jobs.py` (standard library only, dry run supported)
+- Local filters in the bundled CLI: `--contains`, `--job-id`, `--filter-company`, `--location-contains`, `--department-contains`, `--employment-type`, `--visa`, `--hybrid`, `--no-hybrid`, `--exclude-no-results`, `--sort`
+- Pricing checked live 2026-12-20: pay per event since 2026-11-09T20:33:25Z, `$0.0019` per saved job on the Apify Free plan plus `$0.00005` per Actor Start event at 512 MB; higher plans pay less. Cap each run with `maxTotalChargeUsd`
+
+## Reference
+
+- Actor inputs: https://raw.githubusercontent.com/benthepythondev00/greenhouse-jobs-scraper-skill/main/skills/greenhouse-jobs-scraper/references/actor-inputs.md
+- Output fields: https://raw.githubusercontent.com/benthepythondev00/greenhouse-jobs-scraper-skill/main/skills/greenhouse-jobs-scraper/references/output-fields.md
+- Greenhouse data notes: https://raw.githubusercontent.com/benthepythondev00/greenhouse-jobs-scraper-skill/main/skills/greenhouse-jobs-scraper/references/greenhouse-data-notes.md
+- Repository: https://github.com/benthepythondev00/greenhouse-jobs-scraper-skill
+
+## Attribution
+
+Built by Ben (benthepythondev on Apify): https://apify.com/benthepythondev

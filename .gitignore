@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.claude/
+.npm-cache/
+node_modules/
